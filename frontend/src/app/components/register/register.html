@@ -1,0 +1,138 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow">
+        <div class="card-body p-5">
+
+          <h2 class="text-center mb-4">
+            <i class="bi bi-person-plus"></i> Inscription
+          </h2>
+
+          <!-- Message d'erreur -->
+          <div
+            *ngIf="errorMessage"
+            class="alert alert-danger alert-dismissible fade show"
+            role="alert"
+          >
+            <i class="bi bi-exclamation-triangle-fill"></i> {{ errorMessage }}
+            <button
+              type="button"
+              class="btn-close"
+              (click)="errorMessage = ''"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <!-- Formulaire d'inscription -->
+          <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+
+            <!-- Username -->
+            <div class="mb-3">
+              <label for="username" class="form-label">Nom d'utilisateur</label>
+
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-person"></i>
+                </span>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  id="username"
+                  name="username"
+                  [(ngModel)]="registerData.username"
+                  required
+                  minlength="3"
+                  placeholder="Choisissez un nom d'utilisateur"
+                  [disabled]="isLoading"
+                />
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <label for="password" class="form-label">Mot de passe</label>
+
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-lock"></i>
+                </span>
+
+                <input
+                  type="password"
+                  class="form-control"
+                  id="password"
+                  name="password"
+                  [(ngModel)]="registerData.password"
+                  required
+                  minlength="6"
+                  placeholder="Minimum 6 caractères"
+                  [disabled]="isLoading"
+                />
+              </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Confirmer le mot de passe</label>
+
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-lock-fill"></i>
+                </span>
+
+                <input
+                  type="password"
+                  class="form-control"
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  [(ngModel)]="confirmPassword"
+                  required
+                  placeholder="Retapez votre mot de passe"
+                  [disabled]="isLoading"
+                />
+              </div>
+            </div>
+
+            <!-- Info -->
+            <div class="alert alert-info">
+              <i class="bi bi-info-circle"></i>
+              Vous serez enregistré en tant qu'<strong>Administrateur</strong>
+            </div>
+
+            <!-- Bouton d'inscription -->
+            <div class="d-grid gap-2 mb-3">
+              <button
+                type="submit"
+                class="btn btn-success btn-lg"
+                [disabled]="!registerForm.form.valid || isLoading"
+              >
+                <span
+                  *ngIf="isLoading"
+                  class="spinner-border spinner-border-sm me-2"
+                  role="status"
+                ></span>
+
+                <span *ngIf="!isLoading">
+                  <i class="bi bi-person-check"></i> S'inscrire
+                </span>
+
+                <span *ngIf="isLoading">Inscription en cours...</span>
+              </button>
+            </div>
+
+          </form>
+
+          <!-- Lien vers la connexion -->
+          <div class="text-center">
+            <p class="mb-0">Vous avez déjà un compte ?</p>
+            <button class="btn btn-link" (click)="goToLogin()">
+              Se connecter
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

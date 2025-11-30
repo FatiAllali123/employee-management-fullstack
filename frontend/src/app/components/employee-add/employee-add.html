@@ -1,0 +1,142 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+      <div class="card shadow">
+
+        <!-- Header -->
+        <div class="card-header bg-success text-white">
+          <h3 class="mb-0">
+            <i class="bi bi-person-plus-fill"></i> Ajouter un Employé
+          </h3>
+        </div>
+
+        <div class="card-body">
+
+          <!-- Message d'erreur -->
+          <div
+            *ngIf="errorMessage"
+            class="alert alert-danger alert-dismissible fade show"
+            role="alert"
+          >
+            <i class="bi bi-exclamation-triangle-fill"></i> {{ errorMessage }}
+            <button
+              type="button"
+              class="btn-close"
+              (click)="errorMessage = ''"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <!-- Formulaire -->
+          <form (ngSubmit)="onSubmit()" #employeeForm="ngForm">
+
+            <div class="row">
+
+              <!-- Prénom -->
+              <div class="col-md-6 mb-3">
+                <label for="firstName" class="form-label">Prénom *</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="firstName"
+                  name="firstName"
+                  [(ngModel)]="employee.firstName"
+                  required
+                  placeholder="Entrez le prénom"
+                  [disabled]="isLoading"
+                />
+              </div>
+
+              <!-- Nom -->
+              <div class="col-md-6 mb-3">
+                <label for="lastName" class="form-label">Nom *</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="lastName"
+                  name="lastName"
+                  [(ngModel)]="employee.lastName"
+                  required
+                  placeholder="Entrez le nom"
+                  [disabled]="isLoading"
+                />
+              </div>
+
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Email *</label>
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                name="email"
+                [(ngModel)]="employee.email"
+                required
+                email
+                placeholder="exemple@email.com"
+                [disabled]="isLoading"
+              />
+            </div>
+
+            <!-- Salaire -->
+            <div class="mb-3">
+              <label for="salary" class="form-label">Salaire (MAD) *</label>
+              <input
+                type="number"
+                class="form-control"
+                id="salary"
+                name="salary"
+                [(ngModel)]="employee.salary"
+                required
+                min="0"
+                step="100"
+                placeholder="Entrez le salaire"
+                [disabled]="isLoading"
+              />
+            </div>
+
+            <!-- Boutons -->
+            <div class="d-flex justify-content-end gap-2">
+
+              <button
+                type="button"
+                class="btn btn-secondary"
+                (click)="cancel()"
+                [disabled]="isLoading"
+              >
+                <i class="bi bi-x-circle"></i> Annuler
+              </button>
+
+              <button
+                type="submit"
+                class="btn btn-success"
+                [disabled]="!employeeForm.form.valid || isLoading"
+              >
+                <span
+                  *ngIf="isLoading"
+                  class="spinner-border spinner-border-sm me-2"
+                  role="status"
+                ></span>
+
+                <i
+                  *ngIf="!isLoading"
+                  class="bi bi-check-circle"
+                ></i>
+
+                {{ isLoading ? 'Enregistrement...' : 'Enregistrer' }}
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>

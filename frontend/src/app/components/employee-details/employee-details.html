@@ -1,0 +1,85 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <!-- Loader -->
+      <div *ngIf="isLoading" class="text-center my-5">
+        <div class="spinner-border text-info" role="status">
+          <span class="visually-hidden">Chargement...</span>
+        </div>
+        <p class="mt-2">Chargement des détails...</p>
+      </div>
+      <!-- Message d'erreur -->
+      <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+        <i class="bi bi-exclamation-triangle-fill"></i> {{ errorMessage }}
+      </div>
+      <!-- Détails de l'employé -->
+      <div *ngIf="!isLoading && employee" class="card shadow">
+        <div class="card-header bg-info text-white">
+          <h3 class="mb-0">
+            <i class="bi bi-person-badge"></i> Détails de l'Employé
+          </h3>
+        </div>
+        <div class="card-body">
+          <div class="row mb-4">
+            <div class="col-md-12 text-center">
+              <div class="avatar-circle bg-info text-white mb-3">
+                <h1 class="mb-0">{{ employee.firstName.charAt(0) }}{{ employee.lastName.charAt(0) }}</h1>
+              </div>
+              <h3>{{ employee.firstName }} {{ employee.lastName }}</h3>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <div class="detail-box">
+                <label class="text-muted">ID</label>
+                <p class="h5"><i class="bi bi-hash text-primary"></i> {{ employee.id }}</p>
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <div class="detail-box">
+                <label class="text-muted">Email</label>
+                <p class="h5"><i class="bi bi-envelope text-primary"></i> {{ employee.email }}</p>
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <div class="detail-box">
+                <label class="text-muted">Prénom</label>
+                <p class="h5"><i class="bi bi-person text-primary"></i> {{ employee.firstName }}</p>
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <div class="detail-box">
+                <label class="text-muted">Nom</label>
+                <p class="h5"><i class="bi bi-person-fill text-primary"></i> {{ employee.lastName }}</p>
+              </div>
+            </div>
+            <div class="col-md-12 mb-3">
+              <div class="detail-box">
+                <label class="text-muted">Salaire</label>
+                <p class="h3">
+                  <span class="badge bg-success">
+                    <i class="bi bi-cash-stack"></i> {{ employee.salary | currency:'MAD':'symbol':'1.2-2' }}
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Boutons d'action -->
+          <div class="d-flex justify-content-between mt-4">
+            <button class="btn btn-secondary" (click)="goBack()">
+              <i class="bi bi-arrow-left"></i> Retour à la liste
+            </button>
+            <div class="btn-group">
+              <button class="btn btn-warning text-white" (click)="editEmployee()">
+                <i class="bi bi-pencil"></i> Modifier
+              </button>
+              <button class="btn btn-danger" (click)="deleteEmployee()">
+                <i class="bi bi-trash"></i> Supprimer
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

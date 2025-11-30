@@ -1,0 +1,108 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow">
+        <div class="card-body p-5">
+
+          <h2 class="text-center mb-4">
+            <i class="bi bi-person-circle"></i> Connexion
+          </h2>
+
+          <!-- Message d'erreur -->
+          <div
+            *ngIf="errorMessage"
+            class="alert alert-danger alert-dismissible fade show"
+            role="alert"
+          >
+            <i class="bi bi-exclamation-triangle-fill"></i> {{ errorMessage }}
+            <button
+              type="button"
+              class="btn-close"
+              (click)="errorMessage = ''"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <!-- Formulaire de connexion -->
+          <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+
+            <!-- Username -->
+            <div class="mb-3">
+              <label for="username" class="form-label">Nom d'utilisateur</label>
+
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-person"></i>
+                </span>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  id="username"
+                  name="username"
+                  [(ngModel)]="loginData.username"
+                  required
+                  placeholder="Entrez votre nom d'utilisateur"
+                  [disabled]="isLoading"
+                />
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <label for="password" class="form-label">Mot de passe</label>
+
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-lock"></i>
+                </span>
+
+                <input
+                  type="password"
+                  class="form-control"
+                  id="password"
+                  name="password"
+                  [(ngModel)]="loginData.password"
+                  required
+                  placeholder="Entrez votre mot de passe"
+                  [disabled]="isLoading"
+                />
+              </div>
+            </div>
+
+            <!-- Bouton de connexion -->
+            <div class="d-grid gap-2 mb-3">
+              <button
+                type="submit"
+                class="btn btn-primary btn-lg"
+                [disabled]="!loginForm.form.valid || isLoading"
+              >
+                <span
+                  *ngIf="isLoading"
+                  class="spinner-border spinner-border-sm me-2"
+                  role="status"
+                ></span>
+
+                <span *ngIf="!isLoading">
+                  <i class="bi bi-box-arrow-in-right"></i> Se connecter
+                </span>
+
+                <span *ngIf="isLoading">Connexion en cours...</span>
+              </button>
+            </div>
+
+          </form>
+
+          <!-- Lien vers l'inscription -->
+          <div class="text-center">
+            <p class="mb-0">Pas encore de compte ?</p>
+            <button class="btn btn-link" (click)="goToRegister()">
+              Créer un compte
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

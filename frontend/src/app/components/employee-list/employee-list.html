@@ -1,0 +1,203 @@
+<div class="container-fluid">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+    <div class="container-fluid">
+
+      <a class="navbar-brand" href="#">
+        <i class="bi bi-building"></i> Gestion des Employés
+      </a>
+
+      <div class="d-flex align-items-center">
+        <span class="navbar-text me-3 text-white">
+          <i class="bi bi-person-circle"></i> {{ currentUsername }}
+        </span>
+
+        <button class="btn btn-outline-light" (click)="logout()">
+          <i class="bi bi-box-arrow-right"></i> Déconnexion
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- Header avec boutons -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2>
+        <i class="bi bi-people-fill"></i>
+        {{ showingMyEmployees ? 'Mes Employés' : 'Tous les Employés' }}
+      </h2>
+
+      <div class="btn-group">
+        <a routerLink="/employees/add" class="btn btn-success">
+          <i class="bi bi-plus-circle"></i> Ajouter
+        </a>
+      </div>
+    </div>
+
+    <!-- Message d'erreur -->
+    <div
+      *ngIf="errorMessage"
+      class="alert alert-danger alert-dismissible fade show"
+      role="alert"
+    >
+      <i class="bi bi-exclamation-triangle-fill"></i> {{ errorMessage }}
+
+      <button
+        type="button"
+        class="btn-close"
+        (click)="errorMessage = ''"
+        aria-label="Close"
+      ></button>
+    </div>
+
+    <!-- Loader -->
+    <div *ngIf="isLoading" class="text-center my-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Chargement...</span>
+      </div>
+      <p class="mt-2">Chargement des employés...</p>
+    </div>
+
+    <!-- Message si aucun employé -->
+    <div
+      *ngIf="!isLoading && employees.length === 0"
+      class="alert alert-info text-center"
+    >
+      <i class="bi bi-info-circle"></i> Aucun employé trouvé.
+      <a routerLink="/employees/add" class="alert-link">
+        Ajoutez-en un maintenant !
+      </a>
+    </div>
+
+    <!-- Table des employés -->
+    <div
+      *ngIf="!isLoading && employees.length > 0"
+      class="card shadow"
+    >
+      <div class="card-body">
+
+        <div class="table-responsive">
+          <table class="table table-hover">
+
+            <thead class="table-primary">
+            <tr>
+              <th>ID</th>
+              <th>Prénom</th>
+              <th>Nom</th>
+              <th>Email</th>
+              <th>Salaire</th>
+              <th>Créé par</th>
+              <th class="text-center">Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr *ngFor="let employee of employees">
+
+              <td>{{ employee.id }}</td>
+
+              <td>{{ employee.firstName }}</td>
+
+              <td>{{ employee.lastName }}</td>
+
+              <td>
+                <i class="bi bi-envelope"></i> {{ employee.email }}
+              </td>
+
+              <td>
+                  <span class="badge bg-success">
+                    {{ employee.salary | currency:'MAD':'symbol':'1.2-2' }}
+                  </span>
+              </td>
+
+              <td>
+                  <span class="badge bg-info">
+                    <i class="bi bi-person"></i>
+                    {{ employee.createdByUsername || 'N/A' }}
+                  </span>
+              </td>
+
+              <td class="text-center">
+                <div class="btn-group" role="group">
+
+                  <button
+                    class="btn btn-sm btn-info text-white"
+                    (click)="viewDetails(employee.id)"
+                    title="Voir les détails"
+                  >
+                    <i class="bi bi-eye"></i>
+                  </button>
+
+                  <button
+                    class="btn btn-sm btn-warning text-white"
+                    (click)="editEmployee(employee.id)"
+                    title="Modifier"
+                  >
+                    <i class="bi bi-pencil"></i>
+                  </button>
+
+                  <button
+                    class="btn btn-sm btn-danger"
+                    (click)="deleteEmployee(employee.id)"
+                    title="Supprimer"
+                  >
+                    <i class="bi bi-trash"></i>
+                  </button>
+
+                </div>
+              </td>
+
+            </tr>
+            </tbody>
+
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Statistiques -->
+    <div
+      *ngIf="!isLoading && employees.length > 0"
+      class="row mt-4"
+    >
+
+      <div class="col-md-4">
+        <div class="card text-center bg-primary text-white">
+          <div class="card-body">
+            <h5 class="card-title">Total Employés</h5>
+            <h2>{{ employees.length }}</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-center bg-success text-white">
+          <div class="card-body">
+            <h5 class="card-title">Salaire Moyen</h5>
+            <h2>
+              {{ getAverageSalary() | currency:'MAD':'symbol':'1.0-0' }}
+            </h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-center bg-info text-white">
+          <div class="card-body">
+            <h5 class="card-title">Masse Salariale</h5>
+            <h2>
+              {{ getTotalSalary() | currency:'MAD':'symbol':'1.0-0' }}
+            </h2>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
